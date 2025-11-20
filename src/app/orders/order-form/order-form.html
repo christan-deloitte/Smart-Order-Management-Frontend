@@ -1,0 +1,18 @@
+<div class="order-form">
+  <h2 class="title">Create New Order</h2>
+
+  <button class="btn btn-primary" (click)="addItem()">Add Item</button>
+
+  <div class="item-row" *ngFor="let item of items; let i = index">
+    <app-product-select [products]="products" [(selectedProductId)]="item.productId">
+    </app-product-select>
+
+    <input type="number" class="qty-input" [(ngModel)]="item.quantity" min="1" required />
+
+    <button class="btn btn-remove" (click)="removeItem(i)">Remove</button>
+
+    <hr class="divider" />
+  </div>
+
+  <button class="btn btn-success" (click)="submit()">Submit Order</button>
+</div>

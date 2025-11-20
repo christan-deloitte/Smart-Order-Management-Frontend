@@ -1,0 +1,22 @@
+.app-header {
+    background: var(--color-midnight-blue);
+    padding: 1rem;
+    color: #fff;
+    font-family: var(--font-family-base);
+}
+
+.nav-bar {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}

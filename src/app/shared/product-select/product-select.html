@@ -1,0 +1,4 @@
+<select class="product-select" [value]="selectedProductId" (change)="(selectedProductIdChange)">
+  <option [value]="''">-- Select product --</option>
+  <option *ngFor="let p of products" [value]="p.id">{{ p.name }}</option>
+</select>

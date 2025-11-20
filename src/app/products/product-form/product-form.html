@@ -1,0 +1,99 @@
+<!-- src/app/products/product-form/product-form.component.html -->
+<div class="product-form">
+  <h2>{{ pageTitle() }}</h2>
+
+  <form (ngSubmit)="onSubmit()" #f="ngForm">
+    <!-- Name (required) -->
+    <div class="form-field">
+      <label for="name">Name *</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        [(ngModel)]="product.name"
+        required
+        class="input"
+        placeholder="Product name"
+      />
+    </div>
+
+    <div class="form-field">
+      <label for="sku">SKU</label>
+      <input
+        id="sku"
+        name="sku"
+        type="text"
+        [(ngModel)]="product.sku"
+        class="input"
+        placeholder="e.g. 12AD501"
+      />
+    </div>
+
+    <!-- Description (optional) -->
+    <div class="form-field">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="product.description"
+        rows="3"
+        class="textarea"
+        placeholder="Short description"
+      ></textarea>
+    </div>
+
+    <!-- Price (optional) -->
+    <div class="form-field">
+      <label for="price">Price</label>
+      <input
+        id="price"
+        name="price"
+        type="number"
+        [(ngModel)]="product.price"
+        min="0"
+        step="0.01"
+        class="input"
+        placeholder="e.g. 19.99"
+      />
+    </div>
+
+    <div class="form-field">
+      <label for="category">Category</label>
+      <input
+        id="category"
+        name="category"
+        type="text"
+        [(ngModel)]="product.category"
+        class="input"
+        placeholder="e.g. Food"
+      />
+    </div>
+
+    <div class="form-field">
+      <label for="quantity">Quantity</label>
+      <input
+        id="quantity"
+        name="quantity"
+        type="text"
+        [(ngModel)]="product.quantity"
+        min="0"
+        step="1"
+        class="input"
+        placeholder="e.g. 10"
+      />
+    </div>
+
+    <!-- Error message -->
+    <div class="error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+    <!-- Buttons -->
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" [disabled]="isSaving">
+        {{ isSaving ? 'Saving…' : 'Create' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="isSaving">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

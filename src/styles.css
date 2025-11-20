@@ -1,1 +1,26 @@
 /* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+:root {
+    /* Primary */
+    --color-midnight-blue: #1F3A93;
+    /* trust, professionalism */
+    --color-steel-gray: #4A4A4A;
+    /* text, secondary */
+
+    /* Accent */
+    --color-emerald: #2ECC71;
+    /* success, positive actions */
+    --color-amber: #F39C12;
+    /* warnings, pending */
+    --color-red: #f93838af;
+
+    /* Background & neutral */
+    --color-soft-white: #F8F9FA;
+    /* page background */
+    --color-light-gray: #E5E5E5;
+    /* borders, dividers */
+
+    /* Misc */
+    --border-radius: 4px;
+    --font-family-base: 'Helvetica Neue', Arial, sans-serif;
+}

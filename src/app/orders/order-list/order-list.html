@@ -1,0 +1,28 @@
+<div class="order-list">
+  <h2 class="title">Orders</h2>
+
+  <button class="btn btn-primary" routerLink="/orders/create">Create Order</button>
+
+  <table class="order-table">
+    <thead>
+      <tr>
+        <th>Order Id</th>
+        <th>Payment Mode</th>
+
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of orders; let i = index">
+        <td>{{ o.id }}</td>
+        <td>{{ o.paymentMode.toUpperCase() }}</td>
+
+        <td>{{ o.totalAmount | currency }}</td>
+        <td>
+          <button class="btn btn-link" (click)="viewDetail(o.id.toString())">Details</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,8 @@
+.product-select {
+    width: 100%;
+    padding: 0.4rem;
+    border: 1px solid var(--color-light-gray);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family-base);
+    background: #fff;
+}

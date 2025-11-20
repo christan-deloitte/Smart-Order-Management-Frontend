@@ -1,0 +1,31 @@
+<!-- src/app/products/product-list/product-list.component.html -->
+<div class="product-list">
+  <header class="list-header">
+    <h2>{{ title() }}</h2>
+    <button class="btn btn-primary" routerLink="/products/create">Add New Product</button>
+  </header>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>id</th>
+        <th>sku</th>
+
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- async pipe unsubscribes automatically -->
+      <tr *ngFor="let p of products$ | async; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ p.sku }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.description || '–' }}</td>
+        <td>{{ p.price | currency : 'INR' }}</td>
+        <td>{{ p.quantity }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

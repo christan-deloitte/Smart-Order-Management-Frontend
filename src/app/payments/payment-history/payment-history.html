@@ -1,0 +1,26 @@
+<div class="payment-history">
+  <h2 class="title">Payment History</h2>
+
+  <table class="pay-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Payment Mode</th>
+        <th>Order ID</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of payments; let i = index">
+        <td>{{ p.id }}</td>
+        <td>{{ p.paymentMode.toUpperCase() }}</td>
+        <td>{{ p.orderId }}</td>
+        <td>{{ p.amount | currency : '₹ ' }}</td>
+        <td>
+          <app-status-badge [status]="p.status"></app-status-badge>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

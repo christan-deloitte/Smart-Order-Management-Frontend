@@ -1,0 +1,49 @@
+.order-list {
+    background: var(--color-soft-white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    font-family: var(--font-family-base);
+}
+
+.title {
+    color: var(--color-midnight-blue);
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    color: #fff;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background: var(--color-midnight-blue);
+}
+
+.btn-link {
+    background: transparent;
+    color: var(--color-midnight-blue);
+    text-decoration: underline;
+}
+
+/* Table */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.order-table th,
+.order-table td {
+    padding: 0.6rem;
+    border-bottom: 1px solid var(--color-light-gray);
+    text-align: left;
+}
+
+.order-table th {
+    background: var(--color-light-gray);
+}

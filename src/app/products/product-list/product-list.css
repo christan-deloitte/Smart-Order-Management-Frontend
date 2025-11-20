@@ -1,0 +1,50 @@
+/* src/app/products/product-list/product-list.component.css */
+.product-list {
+    background: var(--color-soft-white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    font-family: var(--font-family-base);
+}
+
+/* Header bar (title + add button) */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.list-header h2 {
+    color: var(--color-midnight-blue);
+    margin: 0;
+}
+
+/* Button */
+.btn {
+    border: none;
+    color: #fff;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    border-radius: var(--border-radius);
+}
+
+.btn-primary {
+    background: var(--color-midnight-blue);
+}
+
+/* Table */
+.tbl {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tbl th,
+.tbl td {
+    border-bottom: 1px solid var(--color-light-gray);
+    padding: 0.6rem;
+    text-align: left;
+}
+
+.tbl th {
+    background: var(--color-light-gray);
+}

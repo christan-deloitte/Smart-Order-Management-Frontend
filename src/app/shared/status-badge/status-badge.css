@@ -1,0 +1,21 @@
+.status-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--border-radius);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: var(--font-family-base);
+}
+
+/* Accent colours */
+.badge-success {
+    background: var(--color-emerald);
+}
+
+.badge-pending {
+    background: var(--color-amber);
+}
+
+.badge-failed {
+    background: var(--color-red);
+}

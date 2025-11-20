@@ -1,0 +1,32 @@
+<div class="order-detail" *ngIf="order">
+  <h2 class="title">Order #{{ order.id }} Details</h2>
+
+  <section class="summary">
+    <p><strong>Created:</strong> {{ order.id }}</p>
+    <p>
+      <strong>Status:</strong>
+      <!-- <app-status-badge [status]="order.paymentMode"></app-status-badge> -->
+    </p>
+    <p><strong>Total:</strong> {{ order.totalAmount | currency }}</p>
+  </section>
+
+  <h3 class="sub-title">Items</h3>
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let it of order.products">
+        <td>{{ getProductName(it.productId) }}</td>
+        <td>{{ it.quantity }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="actions">
+    <button class="btn btn-link" (click)="back()">Back to list</button>
+  </div>
+</div>
