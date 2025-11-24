@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { Router } from '@angular/router';
-import { OrderService } from '../../core/services/order';
+import { Order, OrderService } from '../../core/services/order';
 import { Product, ProductService } from '../../core/services/product';
 import { ProductSelectComponent } from '../../shared/product-select/product-select';
 import { FormsModule } from '@angular/forms';
@@ -19,18 +19,23 @@ interface OrderItem {
   standalone: true,
 })
 export class OrderFormComponent implements OnInit {
-  @Input() products: Product[] = [];
+  products: Product[] = [];
+  items: { productId: number; quantity: number }[] = [];
+  paymentMode: string = '';
 
-  items: OrderItem[] = [];
-
-  constructor(private orderSrv: OrderService, private router: Router) {}
-
+  constructor(private productService: ProductService, private orderService: OrderService) {}
+  /** Load all products for dropdown */
   ngOnInit(): void {
-    this.addItem(); // start with one line
+    this.productService.getAllProductsUnwrapped().subscribe({
+      next: (data) => {
+        this.products = data;
+      },
+      error: (err) => console.error('Failed to load products', err),
+    });
   }
 
   addItem(): void {
-    this.items.push({ productId: null, quantity: 1 });
+    this.items.push({ productId: 0, quantity: 1 });
   }
 
   removeItem(idx: number): void {
@@ -38,20 +43,32 @@ export class OrderFormComponent implements OnInit {
   }
 
   submit(): void {
-    // prevent submitting items with no product selected
-    if (this.items.some((i) => i.productId === null)) {
-      // TODO: show validation message to the user
+    if (!this.paymentMode || this.items.length === 0) {
+      alert('Please select payment mode and add at least one item.');
       return;
     }
 
     const payload = {
-      items: this.items.map((i) => ({
+      products: this.items.map((i) => ({
         productId: i.productId as number,
         quantity: i.quantity,
       })),
+      paymentMode: this.paymentMode,
     };
-    this.orderSrv.createOrder(payload).subscribe(() => {
-      this.router.navigate(['/orders']);
+
+    this.orderService.createOrder(payload).subscribe({
+      next: (order: Order) => {
+        alert(`Order created successfully! Transaction ID: ${order.transactionId}`);
+        this.resetForm();
+      },
+      error: (err) => console.error('Failed to create order', err),
     });
+  }
+
+  /** Reset form after successful submission */
+  private resetForm(): void {
+    this.items = [];
+    this.paymentMode = '';
+    this.addItem();
   }
 }

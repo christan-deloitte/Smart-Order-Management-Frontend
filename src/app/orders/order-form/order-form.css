@@ -17,6 +17,7 @@
     padding: 0.4rem 0.9rem;
     cursor: pointer;
     border-radius: var(--border-radius);
+    margin-left: 0.5rem;
     margin-right: 0.5rem;
 }
 

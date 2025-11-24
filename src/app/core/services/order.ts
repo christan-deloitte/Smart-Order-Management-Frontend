@@ -42,7 +42,11 @@ export class OrderService {
   }
 
   /** POST a new order – payload contains only the items */
-  createOrder(payload: { items: { productId: number; quantity: number }[] }): Observable<Order> {
+
+  createOrder(payload: {
+    products: { productId: number; quantity: number }[];
+    paymentMode: string;
+  }): Observable<Order> {
     return this.api.post<Order>(this.base, payload);
   }
 

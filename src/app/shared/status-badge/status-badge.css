@@ -19,3 +19,7 @@
 .badge-failed {
     background: var(--color-red);
 }
+
+.badge-cancelled {
+    background-color: var(--color-amber);
+}

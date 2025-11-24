@@ -2,9 +2,10 @@
   <h2 class="title">Order #{{ order.id }} Details</h2>
 
   <section class="summary">
-    <p><strong>Created:</strong> {{ order.id }}</p>
+    <p><strong>Transaction ID:</strong> {{ order.transactionId }}</p>
+    <!-- <p><strong>Status:</strong> {{ order.status }}</p> -->
     <p>
-      <strong>Status:</strong>
+      <strong>Payment Mode:</strong> {{ order.paymentMode.toUpperCase() }}
       <!-- <app-status-badge [status]="order.paymentMode"></app-status-badge> -->
     </p>
     <p><strong>Total:</strong> {{ order.totalAmount | currency }}</p>
